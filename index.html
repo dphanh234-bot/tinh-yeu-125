@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>12/5 💌</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* SLIDE */
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.text {
+  font-size: 1.6rem;
+  line-height: 1.6;
+  max-width: 900px;
+}
+
+.hint {
+  position: absolute;
+  bottom: 30px;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+/* THƯ */
+.letter {
+  width: 200px;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+.letter:hover {
+  transform: scale(1.1);
+}
+
+/* EMOJI */
+.emoji {
+  font-size: 4rem;
+  animation: blink 1s infinite;
+}
+@keyframes blink {
+  0% { opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+
+/* KHỈ */
+.monkey {
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  animation: zoomIn 1.2s ease forwards;
+}
+@keyframes zoomIn {
+  from { transform: scale(1.5); }
+  to { transform: scale(1); }
+}
+
+/* GIẬT + RUNG */
+@keyframes shake {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-10px, 5px); }
+  40% { transform: translate(10px, -5px); }
+  60% { transform: translate(-8px, -5px); }
+  80% { transform: translate(8px, 5px); }
+  100% { transform: translate(0, 0); }
+}
+.shake {
+  animation: shake 0.4s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 NHẠC -->
+<audio id="loveMusic" loop>
+  <source src="https://files.catbox.moe/8k7w9p.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="memeMusic">
+  <source src="https://files.catbox.moe/6p8j3r.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slide active">
+  <div class="text">cũng gần được 3 năm rồi nhỉ?</div>
+  <div class="hint">chạm để tiếp tục</div>
+</div>
+
+<div class="slide">
+  <div class="text">
+    1 thời gian không dài cũng không ngắn nhưng cũng là cả thanh xuân của cả năm cấp 3 của chúng ta ha, 12/5 yeuuu ơi.
+  </div>
+</div>
+
+<div class="slide">
+  <div class="text">
+    có thể vẫn còn hay cãi vã, vẫn còn nghịch ngợm nhưng mà mỗi người lại là những mảnh ký ức không thể thiếu của bản thân mình nhỉ.
+  </div>
+</div>
+
+<div class="slide">
+  <div class="text">
+    có thể sau này mỗi người mỗi nơi, mỗi việc, sẽ không còn là những chàng trai cô gái năm đó nữa.
+    <br><br>
+    nhưng mình luôn mong đâu đó trong tim của mỗi thành viên 12/5 sẽ còn có nhau dù chỉ là 1 chút.
+    <br><br>
+    bởi mình tạo ra trang web này để lưu giữ lại những kỷ niệm của 12/5 thân yêu.
+  </div>
+</div>
+
+<div class="slide">
+  <img src="https://i.imgur.com/4AiXzf8.png" class="letter" id="openLetter">
+  <div class="hint">chạm vào bức thư</div>
+</div>
+
+<div class="slide">
+  <div class="text">cùng mình mở ra nhé!</div>
+</div>
+
+<div class="slide" id="emojiSlide">
+  <div class="emoji">🙂🙂🙂</div>
+</div>
+
+<div class="slide" id="monkeySlide">
+  <img class="monkey"
+  src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/...">
+</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+let locked = false;
+
+const loveMusic = document.getElementById("loveMusic");
+const memeMusic = document.getElementById("memeMusic");
+
+// bật nhạc tình cảm khi chạm lần đầu
+document.body.addEventListener("click", () => {
+  if (loveMusic.paused) {
+    loveMusic.volume = 0.6;
+    loveMusic.play();
+  }
+}, { once: true });
+
+function nextSlide() {
+  if (locked || current >= slides.length - 1) return;
+  locked = true;
+
+  slides[current].classList.remove("active");
+  current++;
+  slides[current].classList.add("active");
+
+  // emoji → delay → khỉ + troll
+  if (slides[current].id === "emojiSlide") {
+    setTimeout(() => {
+      slides[current].classList.remove("active");
+      current++;
+      slides[current].classList.add("active");
+
+      // đổi nhạc
+      loveMusic.pause();
+      memeMusic.volume = 0;
+      memeMusic.play();
+
+      let vol = 0;
+      let up = setInterval(() => {
+        vol += 0.1;
+        memeMusic.volume = Math.min(vol, 1);
+        if (vol >= 1) clearInterval(up);
+      }, 200);
+
+      // giật + rung
+      document.body.classList.add("shake");
+      if (navigator.vibrate) {
+        navigator.vibrate([200,100,200,100,300]);
+      }
+
+    }, 2500);
+  }
+
+  setTimeout(() => locked = false, 1200);
+}
+
+document.body.addEventListener("click", () => {
+  if (current === 4) return;
+  nextSlide();
+});
+
+document.getElementById("openLetter").addEventListener("click", e => {
+  e.stopPropagation();
+  nextSlide();
+});
+</script>
+
+</body>
+</html>
